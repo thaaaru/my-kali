@@ -1,0 +1,36 @@
+# Data directories (persistent storage - may contain sensitive information)
+data/scans/*
+data/reports/*
+data/loot/*
+data/exploits/*
+data/tools/*
+data/wordlists/*
+
+# Keep directory structure
+!data/scans/.gitkeep
+!data/reports/.gitkeep
+!data/loot/.gitkeep
+!data/exploits/.gitkeep
+!data/tools/.gitkeep
+!data/wordlists/.gitkeep
+
+# Docker
+.docker/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/

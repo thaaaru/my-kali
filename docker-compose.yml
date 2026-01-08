@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  kali:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: custom-kali:latest
+    container_name: kali-lab
+    hostname: kali-lab
+
+    # Keep container running
+    stdin_open: true
+    tty: true
+
+    # Network configuration
+    # Use host network for full network access (useful for pentesting)
+    # network_mode: "host"
+
+    # Or use bridge network with custom network (more isolated)
+    networks:
+      - kali-network
+
+    # Capabilities for security tools (some tools need elevated privileges)
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - SYS_ADMIN
+
+    # Privileged mode (uncomment if needed for certain tools)
+    # privileged: true
+
+    # Persistent volumes
+    volumes:
+      # Scan results
+      - ./data/scans:/root/scans
+
+      # Reports
+      - ./data/reports:/root/reports
+
+      # Captured data/loot
+      - ./data/loot:/root/loot
+
+      # Custom exploits
+      - ./data/exploits:/root/exploits
+
+      # Additional tools
+      - ./data/tools:/root/tools
+
+      # Wordlists
+      - ./data/wordlists:/root/wordlists
+
+      # Share SSH keys (optional - uncomment if needed)
+      # - ~/.ssh:/root/.ssh:ro
+
+      # Share configuration files (optional)
+      # - ./configs:/root/configs
+
+    # Environment variables
+    environment:
+      - TZ=UTC
+      - DISPLAY=${DISPLAY:-:0}
+
+    # Restart policy
+    restart: unless-stopped
+
+networks:
+  kali-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
